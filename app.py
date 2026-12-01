@@ -84,7 +84,7 @@ def add_payment(repair_id, amount):
 
 def save_repair(customer, contact, device, model, problem, services,
                 parts, labor, parts_cost, first_payment):
-    connection = connection_db()
+    connection = connect_db()
     cursor = connection.cursor()
 
     cursor.execute ( """
@@ -126,7 +126,7 @@ def get_payments_between(start_date, end_date):
     connection = connection.db()
     cursor = connection.cursor()
     
-    cursot.execute("""
+    cursor.execute("""
         SELECT payment_id, repair_id, amount. payment_date
         FROM payments
         WHERE payment_date BETWEEN ? AND ?
@@ -185,23 +185,62 @@ def get_payments_between(start_date, end_date):
                 released = released + 1
 
         active = total_repairs - completed - released 
-
         col1, col2, col3, col4 = st.columns(4)
         col1.metric("Total Repairs", total_repairs)
         col2.metric("Active Repairs", active)
         col3.metric("Completed", completed)
-        col4.metric("Payments Received", "{:,.2f}".format(total_payments))
+        col4.metric("Payments Received", "₱{:,.2f}".format(total_payments))
 
         st.subheader("Recent Repairs")
 
         if len(repairs) == 0:
             st.info("There are no repair records yet.")
         else:
-            for repair in repairs[:5]
+            for repair in repairs[:5]:
                 st.write(
                     "Repair #", repair[0],
                     "| Customer:", repair[1],
                     "| Device:", repair[3],
                     "| Status:", repair[10]
                 )
+
+
+    elif page == "New Repair":
+        st.header("Add a New Repair")
+        with st.form("repair_form"):
+         st.subheader("Customer Information")
+         customer = st.text_input("Customer Name")
+         contact = st.text_input("Contact Number")
+
+         st.subheader("Device Information")
+         device = st.text_input("Device Type")
+         model = st.text_input("Device Model")
+
+         st.subheader("Repair Information")
+         problem = st.text_input("Reported Problem")
+         services = st.text_input("Services to be Done")
+         parts = st.text_input("Parts Discriptions")
+
+         st.subheader("Costs and Payment")
+         labor = st.number_input("Labor Cost", min_value=0.0, step=50.0)
+         parts_cost = st.number_input("Parts Cost", min_value=0.0, step=50.0)
+         first_payment = st.number_input("Inital Payment", min_value=0.0, step=50.0)
+
+
+         total = labor + parts_cost
+         balance = total - first_payment
+
+         st.write("Total Cost: ₱{:,.2f}".format(total))
+         st.write("Balance: ₱{:,.2f}".format(balance))
+
+         save_button = st.form_submit_button("Save Repair")
+
+         if save_button:
+             if customer == "" or device == "" or problem == "":
+                 st.error("Please enter the customer name, device type, and problem.")
+             elif first_payment > total:
+                 st.error("The initial payment cannot be higher than the total cost.")
+             else:
+                 save_repair(customer, contact, device, problem, services, parts, labor, parts_cost, first_payment)
+                 st.success("Repair record saved!") 
 
