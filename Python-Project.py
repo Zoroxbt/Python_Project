@@ -1,2 +1,1 @@
-#try lang sir
-#testing
+print("Hello sir")
