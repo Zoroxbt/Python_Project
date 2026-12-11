@@ -1,2 +1,0 @@
-
-print("SI LONTOY KAY 4.3 SILVER")
