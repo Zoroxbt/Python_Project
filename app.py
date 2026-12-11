@@ -13,11 +13,11 @@ def create_tables():
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS repairs(
-            repair_id INTEGER PRIMARY KET AUTOINCREMENT,
-            cuntomer_name TEXT,
+            repair_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            customer_name TEXT,
             contact_number TEXT,
             device_type TEXT,
-            device_model TEXT,
+            device_model TEXT,s
             problem TEXT,
             services TEXT,
             parts TEXT,
@@ -29,7 +29,7 @@ def create_tables():
     """)
     
     cursor.execute("""
-        CREATE TABLE IF NOT EXIST payments(
+        CREATE TABLE IF NOT EXISTS payments(
          payment_id INTEGER PRIMARY KEY AUTOINCREMENT,
          repair_id INTEGER,
          amount REAL,
@@ -41,23 +41,43 @@ def create_tables():
     connection.commit()
     connection.close()
 
-    def get_repairs():
-        connection = connect_db()
-        cursor = connection.cursor()
-
-        cursor.execute("SELECT * FROM repairs ORDER BY repair_id DESC")
-        records = cursor.fetchall()
-
-        connection.close()
-        return records
-
-    def get_total_paid(repair.id):
+def get_repairs():
     connection = connect_db()
-    curosr = connection.cursor()
+    cursor = connection.cursor()
+
+    cursor.execute("SELECT * FROM repairs ORDER BY repair_id DESC")
+        
+    records = cursor.fetchall()
+    connection.close()
+        
+    return records
+
+
+def get_total_paid(repair_id):
+    connection = connect_db()
+    cursor = connection.cursor()
 
     cursor.execute(
-        "SELECT SUM(amount) FROM payements WHERE repair_id =?"
+        "SELECT SUM(amount) FROM payments WHERE repair_id =?",
     (repair_id,)
     )
+    
     result = cursor.fetchone()[0]
+    connection.close()
+    
+    if result is None:
+        return 0
+    
+    return result
+
+def add_payment(repair_id, amount):
+    connection = connect_db()
+    cursor = connection.cursor()
+    
+    cursor.execute(
+        "INSERT INTO payments (repair_id, amount, payment_date) VALUES (?, ?, ?)",
+        (repair_id, amount, str(date.today()))
+    )
+    
+    connection.commit()
     connection.close()
