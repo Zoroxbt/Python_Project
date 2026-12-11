@@ -40,3 +40,24 @@ def create_tables():
     
     connection.commit()
     connection.close()
+
+    def get_repairs():
+        connection = connect_db()
+        cursor = connection.cursor()
+
+        cursor.execute("SELECT * FROM repairs ORDER BY repair_id DESC")
+        records = cursor.fetchall()
+
+        connection.close()
+        return records
+
+    def get_total_paid(repair.id):
+    connection = connect_db()
+    curosr = connection.cursor()
+
+    cursor.execute(
+        "SELECT SUM(amount) FROM payements WHERE repair_id =?"
+    (repair_id,)
+    )
+    result = cursor.fetchone()[0]
+    connection.close()
