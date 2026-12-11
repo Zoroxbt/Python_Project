@@ -1,3 +1,5 @@
 print("anong gagawin kung wala ka")
 
-ANOY
+print("----------------")
+
+print("hello world")
