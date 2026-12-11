@@ -27,3 +27,16 @@ def create_tables():
             repair_date TEXT
         )
     """)
+    
+    cursor.execute("""
+        CREATE TABLE IF NOT EXIST payments(
+         payment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+         repair_id INTEGER,
+         amount REAL,
+         payment_date TEXT
+         
+      )
+   """ )
+    
+    connection.commit()
+    connection.close()
