@@ -1,5 +1,8 @@
-print ("Hello world")
+import sqlite3
+import csv
+import io
+from datetime import date
+import streamlit as st
 
-print("Hello")
-
-print ("Testing 2")
+def connect_db():
+    return sqlite3.connect("repair_shop.db")
