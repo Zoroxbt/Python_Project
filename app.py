@@ -150,3 +150,58 @@ def get_payments_between(start_date, end_date):
         records = cursor.fetchall()
         connection.close()
         return records 
+
+    create_tables()
+
+    st.title("Computer Repair Shop Transaction Management System")
+    st.write("A simple system for recording repairs and payments.")
+
+    page = st.sidebar.selectbox(
+        "Choose a Page"
+        ["Dashboard", "New Repair", "Manage Repairs", "Reports"]
+    )
+
+    if page == "Dashboard":
+        st.header("Dashboard")
+        repairs = get_repairs()
+
+        connection = connect_db()
+        cursor = connection.cursor()
+        cursor.execute("Select SUM(amount) FROM payments")
+        total_payments = cursor.fetchone()[0]
+        connection.close()
+
+        if total_payments is None:
+            total_payments = 0
+
+        total_repairs = len(repairs)
+        completed = 0
+        released = 0
+
+        for repair in repairs:
+            if repair[10] == "Completed":
+                completed = completed + 1
+            elif repair[10] == "Released":
+                released = released + 1
+
+        active = total_repairs - completed - released 
+
+        col1, col2, col3, col4 = st.columns(4)
+        col1.metric("Total Repairs", total_repairs)
+        col2.metric("Active Repairs", active)
+        col3.metric("Completed", completed)
+        col4.metric("Payments Received", "{:,.2f}".format(total_payments))
+
+        st.subheader("Recent Repairs")
+
+        if len(repairs) == 0:
+            st.info("There are no repair records yet.")
+        else:
+            for repair in repairs[:5]
+                st.write(
+                    "Repair #", repair[0],
+                    "| Customer:", repair[1],
+                    "| Device:", repair[3],
+                    "| Status:", repair[10]
+                )
+
