@@ -90,11 +90,22 @@ def save_repair(customer, contact, device, model, problem, services,
     cursor.execute ( """
         INSERT INTO repair
             customer_name, contact_number, device_type, device_model,
-            problem, services, parts, labor_cost, part_cost, status,
-repair_date
+            problem, services, parts, labor_cost, part_cost, status, repair_date
         )
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
         customer, contact, device, model, model, problem, services, parts,
         labor, parts_cost, "Received", str(date.today())
     ))
+
+
+    repair_id = cursor.lastrowid
+
+    if first_payment > 0:
+        cursor.execute(
+            "INSERT INTO payments (repair_id, amount, payment_date) VALUES (?, ?, ?)",
+            (repair_id, first_payment, str(date.today()))
+        )
+
+    connection.commit()
+    connection.close()
