@@ -137,4 +137,16 @@ def get_payments_between(start_date, end_date):
     connection.close()
     return records
     
-    
+    def get_repairs_between(start_date, enddate):
+        connection = connect_db()
+        cursor = connection.cursor()
+
+        cursor.execute("""
+        SELECT *  FROM repairs
+        WHERE repair_date BETWEEN ? AND ?
+        ORDER BY repair_date
+        """, (str(start_date), str(end_date)))
+
+        records = cursor.fetchall()
+        connection.close()
+        return records 
