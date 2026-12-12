@@ -109,3 +109,15 @@ def save_repair(customer, contact, device, model, problem, services,
 
     connection.commit()
     connection.close()
+
+def change_status(repair_id, status):
+    connection = connection.db()
+    cursor = connection.cursor()
+    
+    cursor.execute(
+        "UPDATE repairs SET status = ? WHERE repair_id = ?",
+        (status, repair_id)
+    )
+    
+    connection.commit()
+    connection.close()
