@@ -121,3 +121,20 @@ def change_status(repair_id, status):
     
     connection.commit()
     connection.close()
+    
+def get_payments_between(start_date, end_date):
+    connection = connection.db()
+    cursor = connection.cursor()
+    
+    cursot.execute("""
+        SELECT payment_id, repair_id, amount. payment_date
+        FROM payments
+        WHERE payment_date BETWEEN ? AND ?
+        ORDER BY payment_date
+    """, (str(start_date), str(end_date)))
+    
+    records = cursor.fetchall()
+    connection.close()
+    return records
+    
+    
