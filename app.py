@@ -81,3 +81,20 @@ def add_payment(repair_id, amount):
     
     connection.commit()
     connection.close()
+
+def save_repair(customer, contact, device, model, problem, services,
+                parts, labor, parts_cost, first_payment):
+    connection = connection_db()
+    cursor = connection.cursor()
+
+    cursor.execute ( """
+        INSERT INTO repair
+            customer_name, contact_number, device_type, device_model,
+            problem, services, parts, labor_cost, part_cost, status,
+repair_date
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (
+        customer, contact, device, model, model, problem, services, parts,
+        labor, parts_cost, "Received", str(date.today())
+    ))
