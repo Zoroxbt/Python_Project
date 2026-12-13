@@ -377,5 +377,12 @@ elif page == "Reports":
            "Problem", "Services", "Parts", "Labor Cost", "Parts Cost",
            "Status", "Repair Data"
        ])
+    for repair in repair_report:
+        repair_writer.writerow(repair)
         
-
+    st.download_button(
+        "Download Repair Report",
+        repair_text.getvalue(),
+        "repair_report.csv",
+        "text/csv"
+    )
