@@ -359,4 +359,17 @@ elif page == "Reports":
         st.subheader("Payments")
 
         total_income = 0
+        for payment in payment_report:
+            total_income = total_income + payment [2]
+            st.write(
+                "Payment #", payment[0],
+                "REPAIR #", payment[1],
+                "AMOUNT: ₱{:,.2}".format (payment[2]),
+                "DATE:", payment[3]
+            )
+            
+        st.metric("Payment Received", "₱{:,.2f}".format(total_income))
+        
+       
+        
 
