@@ -370,6 +370,12 @@ elif page == "Reports":
             
         st.metric("Payment Received", "₱{:,.2f}".format(total_income))
         
-       
+    repair_text = io.StringIO()
+    repair_writer = csv.writer(repair_text)
+    repair_writer.writerow([
+           "Repair ID", "Customer", "Contact", "Device", "Model",
+           "Problem", "Services", "Parts", "Labor Cost", "Parts Cost",
+           "Status", "Repair Data"
+       ])
         
 
