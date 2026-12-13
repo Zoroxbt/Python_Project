@@ -326,4 +326,37 @@ elif page == "Manage Repair":
                     st.success("Payment saved.")
                     st.rerun()
 
+elif page == "Reports":
+    st.header("Reports")
+
+    start_date = st.date_input (
+        "Start Date",
+        value=date.today().replace(day=1)
+    )
+    end_date = st.date_input("End Date", value=date.today())
+
+    if start_date > end_date:
+        st.erroe("Start date must not be later than end date.")
+    else:
+        repair_report = get_repairs_between(start_date, end_date)
+        payment_report = get_payments_between(start_date, end_date)
+
+        st.subheader("Repair Transactions")
+
+        if len(repair_report) == 0:
+            st.info("No repair transactions found for these dates.")
+        else:
+            st.write("Number of repairs:", len(repair_report))
+            for repair in repair_report:
+                st.write(
+                    "Repair #", repair[0],
+                    "| Customer:", repair[1],
+                    "| Device:", repair[3],
+                    "| Status:", repair[10],
+                    "| Date:", repair[11],
+                )
+
+        st.subheader("Payments")
+
+        total_income = 0
 
