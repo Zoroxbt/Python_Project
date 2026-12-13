@@ -386,3 +386,9 @@ elif page == "Reports":
         "repair_report.csv",
         "text/csv"
     )
+    
+    payment_text = io.StringIO()
+    payment_writer = csv.writer(payment_text)
+    payment_writer.writerow([
+        "Payment ID", "Repair ID", "Amount", "Payment Date"
+    ])
