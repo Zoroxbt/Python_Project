@@ -268,3 +268,62 @@ elif page == "Manage Repair":
                     "| Device:", repair[3],
                     "| Status:", repair[10],
                 )
+
+            repair_options = []
+            for repair in repairs:
+                repair_options.append(
+                    str(repair[0] + " - " + repair[1] + " - " + repair[3])
+                    )
+
+            choosen_repair = st.selectbox("Select a Repair", repair_options)
+            choosen_index = repair_options.index(choosen_repair)
+            selected = total_cost - paid
+
+            st.subheader("Repair Details")
+            st.write("Customer:", selected[1])
+            st.write("Contact Number:", selected[2])
+            st.write("Device:", selected[3])
+            st.write("Model", selected[4])
+            st.write("Reported Problem:", selected[5])
+            st.write("Services:", selected[6])
+            st.write("Parts:", selected[7])
+            st.write("Total Cost: {:,.2f})".format(total_cost))
+            st.write("Amount Paid: {:,.2f})".format(paid))
+            st.write("Remaining Balance: {:,.2f}".format(balance))
+
+            st.subheader("Change Repair Status")
+            status_list = [
+                "Received", "Diagnosing", "In Repair", 
+                "Waiting for Parts", "Completed", "Released"
+            ]
+
+            new_status = st.selectbox(
+                "New Status",
+                status_list,
+                index=status_list.index(selected[10])
+            )
+
+            if st.button("Update Status"):
+                change_status(repair_id, new_status)
+                st.success("Repair status updated.")
+                st.rerun()
+
+            st.subheader("Add a Payment")
+            new_payment = st.number_input(
+                "Payment Amount",
+                min_value=0.0,
+                step=50.0,
+                key="new_payment"
+            )
+
+            if st.button("Save Payment"):
+                if new_payment <=0:
+                    st.error("Enter an amount greater than zero.")
+                elif new_payment_balance:
+                    st.error("Payment cannot be higher than the remaining balance.")
+                else:
+                    add_payment(repair_id, new_payment)
+                    st.success("Payment saved.")
+                    st.rerun()
+
+
