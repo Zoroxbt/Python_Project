@@ -392,3 +392,12 @@ elif page == "Reports":
     payment_writer.writerow([
         "Payment ID", "Repair ID", "Amount", "Payment Date"
     ])
+    for payment in payment_report:
+        payment_writer.writerow(payment_report)
+
+        st.download_button(
+            "Download payment report",
+            payement_text.getvalue(),
+            "payement_report.csv",
+            "text/csv"
+        )
