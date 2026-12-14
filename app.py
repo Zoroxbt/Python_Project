@@ -393,7 +393,7 @@ elif page == "Reports":
         "Payment ID", "Repair ID", "Amount", "Payment Date"
     ])
     for payment in payment_report:
-        payment_writer.writerow(payment_report)
+        payment_writer.writerow(payment)
 
         st.download_button(
             "Download payment report",
