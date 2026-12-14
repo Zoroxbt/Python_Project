@@ -151,14 +151,12 @@ def get_repairs_between(start_date, enddate):
     connection.close()
     return records 
 
-    create_tables()
+st.title("Computer Repair Shop Transaction Management System")
+st.write("A simple system for recording repairs and payments.")
 
-    st.title("Computer Repair Shop Transaction Management System")
-    st.write("A simple system for recording repairs and payments.")
-
-    page = st.sidebar.selectbox(
-        "Choose a Page"
-        ["Dashboard", "New Repair", "Manage Repairs", "Reports"]
+page = st.sidebar.selectbox(
+    "Choose a Page"
+    ["Dashboard", "New Repair", "Manage Repairs", "Reports"]
     )
 
 if page == "Dashboard":
