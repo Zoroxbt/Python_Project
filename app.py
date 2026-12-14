@@ -2,6 +2,7 @@ import sqlite3
 import csv
 import io
 from datetime import date
+
 import streamlit as st
 
 def connect_db():
@@ -251,7 +252,7 @@ elif page == "New Repair":
 elif page == "Manage Repair":
     st.header ("Manage Repaire Records")
 
-    repairs = get.repairs()
+    repairs = get_repairs()
 
     if len(repairs) == 0:
         st.info("There are no repair records yet.")
@@ -275,7 +276,12 @@ elif page == "Manage Repair":
 
             choosen_repair = st.selectbox("Select a Repair", repair_options)
             choosen_index = repair_options.index(choosen_repair)
-            selected = total_cost - paid
+            selected = repairs[choosen_index]
+
+            repair_id = selected[0]
+            total_cost = selected[8] + selected[9]
+            paid = get_total_paid(repair_id)
+            balance = total_cost - paid
 
             st.subheader("Repair Details")
             st.write("Customer:", selected[1])
@@ -285,9 +291,9 @@ elif page == "Manage Repair":
             st.write("Reported Problem:", selected[5])
             st.write("Services:", selected[6])
             st.write("Parts:", selected[7])
-            st.write("Total Cost: {:,.2f})".format(total_cost))
-            st.write("Amount Paid: {:,.2f})".format(paid))
-            st.write("Remaining Balance: {:,.2f}".format(balance))
+            st.write("Total Cost: ₱{:,.2f})".format(total_cost))
+            st.write("Amount Paid: ₱{:,.2f})".format(paid))
+            st.write("Remaining Balance: ₱{:,.2f}".format(balance))
 
             st.subheader("Change Repair Status")
             status_list = [
@@ -313,11 +319,10 @@ elif page == "Manage Repair":
                 step=50.0,
                 key="new_payment"
             )
-
             if st.button("Save Payment"):
                 if new_payment <=0:
                     st.error("Enter an amount greater than zero.")
-                elif new_payment_balance:
+                elif new_payment > balance:
                     st.error("Payment cannot be higher than the remaining balance.")
                 else:
                     add_payment(repair_id, new_payment)
@@ -395,7 +400,7 @@ elif page == "Reports":
 
         st.download_button(
             "Download payment report",
-            payement_text.getvalue(),
+            payment_text.getvalue(),
             "payement_report.csv",
             "text/csv"
         )
