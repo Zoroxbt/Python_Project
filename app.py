@@ -45,6 +45,37 @@ st.markdown("""
         font-size: 19px;
     }
 
+    [data-testid="stCaptionContainer"] p{
+        font-size: 17px !important;
+    }
+
+    [data-testid="stSidebar"] {
+        background-color: #1F2937;
+        min-width: 350px;
+        max-width: 350px;
+    }
+
+    [data-testid="stSidebar"] > div {
+        padding: 2.2rem 1.5rem;
+    }
+
+    [data-testid="stSidebar"] * {
+        color: #F9FAFB;
+        font-size: 19px;
+    }
+
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3 {
+        font-size: 30px !important;
+        line-height: 1.3;
+    }
+
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] [role="radiogroup"] p {
+        font-size: 19px !important;
+    }
+
     
 """)
 def connect_db():
