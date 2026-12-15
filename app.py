@@ -5,6 +5,48 @@ from datetime import date
 
 import streamlit as st
 
+st.set_page_config(
+    page_tiltle="Computer Repair Shop",
+    page_icon="🔧",
+    layout="wide"
+)
+
+st.markdown("""
+<style>
+    .stApp {
+    background-color: #111827;
+    color: #F9FAFB;
+    font-size: 19px;
+    }
+
+    .main .block-container {
+        max-width: 1500px;
+        padding-top: 2.5rem;
+        padding-bottom: 3rem;
+        padding-left: 3rem;
+        padding-right: 3rem;
+    }
+
+    h1 {
+        font-size: 42px !important;
+        ling-height: 1.2 !important;
+        margin-bottom: 0.7rem !important;
+    }
+
+    h2 {
+        font-size: 32px !important;
+    }
+
+    h3 {
+        font-size: 25px !important;
+    }
+
+    p, label, stMarkdown, .stCaption {
+        font-size: 19px;
+    }
+
+    
+""")
 def connect_db():
     return sqlite3.connect("repair_shop.db")
 
