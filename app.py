@@ -18,7 +18,7 @@ def create_tables():
             customer_name TEXT,
             contact_number TEXT,
             device_type TEXT,
-            device_model TEXT,s
+            device_model TEXT,
             problem TEXT,
             services TEXT,
             parts TEXT,
@@ -91,7 +91,7 @@ def save_repair(customer, contact, device, model, problem, services,
     cursor.execute ( """
         INSERT INTO repair
             customer_name, contact_number, device_type, device_model,
-            problem, services, parts, labor_cost, part_cost, status, repair_date
+            problem, services, parts, labor_cost, parts_cost, status, repair_date
         )
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
@@ -112,7 +112,7 @@ def save_repair(customer, contact, device, model, problem, services,
     connection.close()
 
 def change_status(repair_id, status):
-    connection = connection.db()
+    connection = connect.db()
     cursor = connection.cursor()
     
     cursor.execute(
@@ -124,11 +124,11 @@ def change_status(repair_id, status):
     connection.close()
     
 def get_payments_between(start_date, end_date):
-    connection = connection.db()
+    connection = connect.db()
     cursor = connection.cursor()
     
     cursor.execute("""
-        SELECT payment_id, repair_id, amount. payment_date
+        SELECT payment_id, repair_id, amount, payment_date
         FROM payments
         WHERE payment_date BETWEEN ? AND ?
         ORDER BY payment_date
@@ -138,7 +138,7 @@ def get_payments_between(start_date, end_date):
     connection.close()
     return records
     
-def get_repairs_between(start_date, enddate):
+def get_repairs_between(start_date, end_date):
     connection = connect_db()
     cursor = connection.cursor()
 
@@ -162,6 +162,7 @@ page = st.sidebar.selectbox(
 
 if page == "Dashboard":
     st.header("Dashboard")
+
     repairs = get_repairs()
 
     connection = connect_db()
@@ -184,6 +185,7 @@ if page == "Dashboard":
             released = released + 1
 
     active = total_repairs - completed - released 
+
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Total Repairs", total_repairs)
     col2.metric("Active Repairs", active)
@@ -217,15 +219,14 @@ elif page == "New Repair":
         model = st.text_input("Device Model")
 
         st.subheader("Repair Information")
-        problem = st.text_input("Reported Problem")
-        services = st.text_input("Services to be Done")
-        parts = st.text_input("Parts Discriptions")
+        problem = st.text_area("Reported Problem")
+        services = st.text_area("Services to be Done")
+        parts = st.text_area("Parts Discriptions")
 
         st.subheader("Costs and Payment")
         labor = st.number_input("Labor Cost", min_value=0.0, step=50.0)
         parts_cost = st.number_input("Parts Cost", min_value=0.0, step=50.0)
-        first_payment = st.number_input("Inital Payment", min_value=0.0, step=50.0
-        )
+        first_payment = st.number_input("Inital Payment", min_value=0.0, step=50.0)
 
 
         total = labor + parts_cost
@@ -243,7 +244,7 @@ elif page == "New Repair":
                 st.error("The initial payment cannot be higher than the total cost.")
         else:
                 save_repair(
-                    customer, contact, device, problem, services,
+                    customer, contact, device, model, problem, services,
                     parts, labor, parts_cost, first_payment
                 )
                 st.success("Repair record saved!") 
@@ -271,12 +272,11 @@ elif page == "Manage Repair":
             repair_options = []
             for repair in repairs:
                 repair_options.append(
-                    str(repair[0] + " - " + repair[1] + " - " + repair[3])
-                    )
+                    str(repair[0]) + " - " + repair[1] + " - " + repair[3])
 
-            choosen_repair = st.selectbox("Select a Repair", repair_options)
-            choosen_index = repair_options.index(choosen_repair)
-            selected = repairs[choosen_index]
+            chosen_repair = st.selectbox("Select a Repair", repair_options)
+            chosen_index = repair_options.index(chosen_repair)
+            selected = repairs[chosen_index]
 
             repair_id = selected[0]
             total_cost = selected[8] + selected[9]
@@ -320,7 +320,7 @@ elif page == "Manage Repair":
                 key="new_payment"
             )
             if st.button("Save Payment"):
-                if new_payment <=0:
+                if new_payment <= 0:
                     st.error("Enter an amount greater than zero.")
                 elif new_payment > balance:
                     st.error("Payment cannot be higher than the remaining balance.")
@@ -339,7 +339,7 @@ elif page == "Reports":
     end_date = st.date_input("End Date", value=date.today())
 
     if start_date > end_date:
-        st.erroe("Start date must not be later than end date.")
+        st.error("Start date must not be later than end date.")
     else:
         repair_report = get_repairs_between(start_date, end_date)
         payment_report = get_payments_between(start_date, end_date)
@@ -366,8 +366,8 @@ elif page == "Reports":
             total_income = total_income + payment [2]
             st.write(
                 "Payment #", payment[0],
-                "REPAIR #", payment[1],
-                "AMOUNT: ₱{:,.2}".format (payment[2]),
+                "Repair #", payment[1],
+                "Amount: ₱{:,.2}".format (payment[2]),
                 "DATE:", payment[3]
             )
             
