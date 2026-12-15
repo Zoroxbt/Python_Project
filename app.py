@@ -112,7 +112,7 @@ def save_repair(customer, contact, device, model, problem, services,
     connection.close()
 
 def change_status(repair_id, status):
-    connection = connect.db()
+    connection = connect_db()
     cursor = connection.cursor()
     
     cursor.execute(
@@ -124,7 +124,7 @@ def change_status(repair_id, status):
     connection.close()
     
 def get_payments_between(start_date, end_date):
-    connection = connect.db()
+    connection = connect_db()
     cursor = connection.cursor()
     
     cursor.execute("""
