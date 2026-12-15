@@ -76,6 +76,42 @@ st.markdown("""
         font-size: 19px !important;
     }
 
+    [data-testid="stSidebar"] [role="radiogroup"] label {
+        padding: 9px 0;
+        margin-bottom: 7px;
+    }
+
+    [data-testid="stMetric"] {
+        background-color: #273449;
+        padding: 25px;
+        border-radius: 14px;
+        border: 1px solid #6D4BC3;
+        min-height: 135px;
+    }
+
+    [data-testid="stMetricLabel"] {
+        font-size: 18px !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 32px !important;
+    }
+
+    .stButton > button,
+    .stFormSubmitButton > button,
+    .stDownloadButton > button {
+        background-color: #8B5CF6;
+        color: white;
+        border: 0;
+        border-radius: 10px;
+        padding: 0.85rem 1.25rem;
+        min-height: 52px;
+        font-size: 18px;
+        font-weight: 600;
+    }
+
+
+
     
 """)
 def connect_db():
