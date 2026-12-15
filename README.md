@@ -42,12 +42,12 @@ The system uses SQLite to store repair transactions and payment records. The dat
 
 **Limitations**
 
-#Does not automatically diagnose computer problems.  
-#Does not process online payments through banks, cards, or e-wallets.
-#Does not include user login or role-based access.
-#Does not support remote access from multiple computers.
-#Does not manage parts inventory or stock levels.
-#Does not include automatic cloud backup.
+* Does not automatically diagnose computer problems.  
+* Does not process online payments through banks, cards, or e-wallets.
+* Does not include user login or role-based access.
+* Does not support remote access from multiple computers.
+* Does not manage parts inventory or stock levels.
+* Does not include automatic cloud backup.
 
 **Project Purpose**
 
