@@ -9,11 +9,11 @@ def connect_db():
     return sqlite3.connect("repair_shop.db")
 
 def create_tables():
-    connection = connect_db ()
+    connection = connect_db()
     cursor = connection.cursor()
 
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS repairs(
+        CREATE TABLE IF NOT EXISTS repairs (
             repair_id INTEGER PRIMARY KEY AUTOINCREMENT,
             customer_name TEXT,
             contact_number TEXT,
@@ -30,27 +30,26 @@ def create_tables():
     """)
     
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS payments(
-         payment_id INTEGER PRIMARY KEY AUTOINCREMENT,
-         repair_id INTEGER,
-         amount REAL,
-         payment_date TEXT
-         
-      )
-   """ )
+        CREATE TABLE IF NOT EXISTS payments (
+            payment_id INTEGER PRIMARY KEY AUTOINCREMENT,
+            repair_id INTEGER,
+            amount REAL,
+            payment_date TEXT
+        )
+    """)
     
     connection.commit()
     connection.close()
+    
 
 def get_repairs():
     connection = connect_db()
     cursor = connection.cursor()
 
     cursor.execute("SELECT * FROM repairs ORDER BY repair_id DESC")
-        
     records = cursor.fetchall()
-    connection.close()
-        
+    
+    connection.close()  
     return records
 
 
@@ -60,7 +59,7 @@ def get_total_paid(repair_id):
 
     cursor.execute(
         "SELECT SUM(amount) FROM payments WHERE repair_id =?",
-    (repair_id,)
+        (repair_id,)
     )
     
     result = cursor.fetchone()[0]
@@ -68,8 +67,8 @@ def get_total_paid(repair_id):
     
     if result is None:
         return 0
-    
     return result
+
 
 def add_payment(repair_id, amount):
     connection = connect_db()
@@ -83,22 +82,22 @@ def add_payment(repair_id, amount):
     connection.commit()
     connection.close()
 
+
 def save_repair(customer, contact, device, model, problem, services,
                 parts, labor, parts_cost, first_payment):
     connection = connect_db()
     cursor = connection.cursor()
 
-    cursor.execute ( """
-        INSERT INTO repair
+    cursor.execute ("""
+        INSERT INTO repairs (
             customer_name, contact_number, device_type, device_model,
             problem, services, parts, labor_cost, parts_cost, status, repair_date
         )
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     """, (
-        customer, contact, device, model, model, problem, services, parts,
+        customer, contact, device, model, problem, services, parts,
         labor, parts_cost, "Received", str(date.today())
     ))
-
 
     repair_id = cursor.lastrowid
 
@@ -110,6 +109,7 @@ def save_repair(customer, contact, device, model, problem, services,
 
     connection.commit()
     connection.close()
+    
 
 def change_status(repair_id, status):
     connection = connect_db()
@@ -122,6 +122,7 @@ def change_status(repair_id, status):
     
     connection.commit()
     connection.close()
+    
     
 def get_payments_between(start_date, end_date):
     connection = connect_db()
@@ -138,27 +139,33 @@ def get_payments_between(start_date, end_date):
     connection.close()
     return records
     
+    
 def get_repairs_between(start_date, end_date):
     connection = connect_db()
     cursor = connection.cursor()
 
     cursor.execute("""
-    SELECT *  FROM repairs
-    WHERE repair_date BETWEEN ? AND ?
-    ORDER BY repair_date
+        SELECT *  FROM repairs
+        WHERE repair_date BETWEEN ? AND ?
+        ORDER BY repair_date
     """, (str(start_date), str(end_date)))
 
     records = cursor.fetchall()
     connection.close()
     return records 
 
+
+create_tables()
+
+
 st.title("Computer Repair Shop Transaction Management System")
 st.write("A simple system for recording repairs and payments.")
 
 page = st.sidebar.selectbox(
-    "Choose a Page"
+    "Choose a Page",
     ["Dashboard", "New Repair", "Manage Repairs", "Reports"]
-    )
+)
+
 
 if page == "Dashboard":
     st.header("Dashboard")
@@ -174,9 +181,9 @@ if page == "Dashboard":
     if total_payments is None:
         total_payments = 0
 
-        total_repairs = len(repairs)
-        completed = 0
-        released = 0
+    total_repairs = len(repairs)
+    completed = 0
+    released = 0
 
     for repair in repairs:
         if repair[10] == "Completed":
@@ -226,8 +233,9 @@ elif page == "New Repair":
         st.subheader("Costs and Payment")
         labor = st.number_input("Labor Cost", min_value=0.0, step=50.0)
         parts_cost = st.number_input("Parts Cost", min_value=0.0, step=50.0)
-        first_payment = st.number_input("Inital Payment", min_value=0.0, step=50.0)
-
+        first_payment = st.number_input(
+            "Inital Payment", min_value=0.0, step=50.0
+        )
 
         total = labor + parts_cost
         balance = total - first_payment
@@ -269,65 +277,68 @@ elif page == "Manage Repair":
                     "| Status:", repair[10],
                 )
 
-            repair_options = []
-            for repair in repairs:
-                repair_options.append(
-                    str(repair[0]) + " - " + repair[1] + " - " + repair[3])
-
-            chosen_repair = st.selectbox("Select a Repair", repair_options)
-            chosen_index = repair_options.index(chosen_repair)
-            selected = repairs[chosen_index]
-
-            repair_id = selected[0]
-            total_cost = selected[8] + selected[9]
-            paid = get_total_paid(repair_id)
-            balance = total_cost - paid
-
-            st.subheader("Repair Details")
-            st.write("Customer:", selected[1])
-            st.write("Contact Number:", selected[2])
-            st.write("Device:", selected[3])
-            st.write("Model", selected[4])
-            st.write("Reported Problem:", selected[5])
-            st.write("Services:", selected[6])
-            st.write("Parts:", selected[7])
-            st.write("Total Cost: ₱{:,.2f})".format(total_cost))
-            st.write("Amount Paid: ₱{:,.2f})".format(paid))
-            st.write("Remaining Balance: ₱{:,.2f}".format(balance))
-
-            st.subheader("Change Repair Status")
-            status_list = [
-                "Received", "Diagnosing", "In Repair", 
-                "Waiting for Parts", "Completed", "Released"
-            ]
-
-            new_status = st.selectbox(
-                "New Status",
-                status_list,
-                index=status_list.index(selected[10])
+        repair_options = []
+        for repair in repairs:
+            repair_options.append(
+                str(repair[0]) + " - " + repair[1] + " - " + repair[3]
             )
 
-            if st.button("Update Status"):
-                change_status(repair_id, new_status)
-                st.success("Repair status updated.")
+        chosen_repair = st.selectbox("Select a Repair", repair_options)
+        chosen_index = repair_options.index(chosen_repair)
+        selected = repairs[chosen_index]
+
+        repair_id = selected[0]
+        total_cost = selected[8] + selected[9]
+        paid = get_total_paid(repair_id)
+        balance = total_cost - paid
+
+        st.subheader("Repair Details")
+        st.write("Customer:", selected[1])
+        st.write("Contact Number:", selected[2])
+        st.write("Device:", selected[3])
+        st.write("Model", selected[4])
+        st.write("Reported Problem:", selected[5])
+        st.write("Services:", selected[6])
+        st.write("Parts:", selected[7])
+        st.write("Total Cost: ₱{:,.2f})".format(total_cost))
+        st.write("Amount Paid: ₱{:,.2f})".format(paid))
+        st.write("Remaining Balance: ₱{:,.2f}".format(balance))
+
+        st.subheader("Change Repair Status")
+        status_list = [
+            "Received", "Diagnosing", "In Repair", 
+            "Waiting for Parts", "Completed", "Released"
+        ]
+
+        new_status = st.selectbox(
+            "New Status",
+            status_list,
+            index=status_list.index(selected[10])
+        )
+
+        if st.button("Update Status"):
+            change_status(repair_id, new_status)
+            st.success("Repair status updated.")
+            st.rerun()
+
+        st.subheader("Add a Payment")
+        new_payment = st.number_input(
+            "Payment Amount",
+            min_value=0.0,
+            step=50.0,
+            key="new_payment"
+            )
+        
+        if st.button("Save Payment"):
+            if new_payment <= 0:
+                st.error("Enter an amount greater than zero.")
+            elif new_payment > balance:
+                st.error("Payment cannot be higher than the remaining balance.")
+            else:
+                add_payment(repair_id, new_payment)
+                st.success("Payment saved.")
                 st.rerun()
-
-            st.subheader("Add a Payment")
-            new_payment = st.number_input(
-                "Payment Amount",
-                min_value=0.0,
-                step=50.0,
-                key="new_payment"
-            )
-            if st.button("Save Payment"):
-                if new_payment <= 0:
-                    st.error("Enter an amount greater than zero.")
-                elif new_payment > balance:
-                    st.error("Payment cannot be higher than the remaining balance.")
-                else:
-                    add_payment(repair_id, new_payment)
-                    st.success("Payment saved.")
-                    st.rerun()
+                
 
 elif page == "Reports":
     st.header("Reports")
@@ -373,30 +384,30 @@ elif page == "Reports":
             
         st.metric("Payment Received", "₱{:,.2f}".format(total_income))
         
-    repair_text = io.StringIO()
-    repair_writer = csv.writer(repair_text)
-    repair_writer.writerow([
-           "Repair ID", "Customer", "Contact", "Device", "Model",
-           "Problem", "Services", "Parts", "Labor Cost", "Parts Cost",
-           "Status", "Repair Data"
-       ])
-    for repair in repair_report:
-        repair_writer.writerow(repair)
+        repair_text = io.StringIO()
+        repair_writer = csv.writer(repair_text)
+        repair_writer.writerow([
+            "Repair ID", "Customer", "Contact", "Device", "Model",
+            "Problem", "Services", "Parts", "Labor Cost", "Parts Cost",
+            "Status", "Repair Data"
+        ])
+        for repair in repair_report:
+            repair_writer.writerow(repair)
         
-    st.download_button(
-        "Download Repair Report",
-        repair_text.getvalue(),
-        "repair_report.csv",
-        "text/csv"
-    )
+        st.download_button(
+            "Download Repair Report",
+            repair_text.getvalue(),
+            "repair_report.csv",
+            "text/csv"
+        )
     
-    payment_text = io.StringIO()
-    payment_writer = csv.writer(payment_text)
-    payment_writer.writerow([
-        "Payment ID", "Repair ID", "Amount", "Payment Date"
-    ])
-    for payment in payment_report:
-        payment_writer.writerow(payment)
+        payment_text = io.StringIO()
+        payment_writer = csv.writer(payment_text)
+        payment_writer.writerow([
+            "Payment ID", "Repair ID", "Amount", "Payment Date"
+        ])
+        for payment in payment_report:
+            payment_writer.writerow(payment)
 
         st.download_button(
             "Download payment report",
