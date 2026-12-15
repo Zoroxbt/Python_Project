@@ -7,16 +7,16 @@ import streamlit as st
 
 st.set_page_config(
     page_tiltle="Computer Repair Shop",
-    page_icon="🔧",
+    page_icon="🛠️",
     layout="wide"
 )
 
 st.markdown("""
 <style>
     .stApp {
-    background-color: #111827;
-    color: #F9FAFB;
-    font-size: 19px;
+        background-color: #111827;
+        color: #F9FAFB;
+        font-size: 19px;
     }
 
     .main .block-container {
@@ -110,10 +110,68 @@ st.markdown("""
         font-weight: 600;
     }
 
+    .stButton > button:hover,
+    .stFormSubmitButton > button:hover,
+    .stDownloadButton > button:hover {
+        background-color: #7C3AED;
+        color: white;
+        border: 5;
+    }
+
+    [data-testid="stTextInput"] input,
+    [data-testid="stTextArea"]textarea,
+    [data-testid="stNumberInput"] input,
+    [data-testid="stDateInput"] input{
+        background-color #273449;
+        color: #F9FAFB;
+        border-radius: 9px;
+        min-height: 48px;
+        font-size  18px;
+        padding: 0.65rem 0.8rem;
+    }
+
+    [data-testid="stTextArea"] textarea{
+        min-height: 120px;    
+    }
+
+    [data-testid="stSelectBox"] > div > div {
+        background-color: #273449;
+        min-height: 48px;
+        font-size 18px;
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: 12px;
+        padding: 1.1re, 1.2rem;
+        margin-buttom: 1.5rem;
+    }
+    [data-testid="stVerticalBlockBorderWrapper"] {
+        border-radius: 12px
+    }
+
+    hr{
+        border-color: #374151
+        margin-top: 1.5rem;
+        margin-buttom: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+        .main .block-container{
+            padding-left: 1.2rem;
+            padding-right: 1.2rem;
+        }   
+
+        h1 {
+            font-size: 34px !important;
+        }
+        h2 {
+            font-size 27px !important;
+        }
+    }
+</style>
+""",unsafe_allow_html=true)
 
 
-    
-""")
 def connect_db():
     return sqlite3.connect("repair_shop.db")
 
