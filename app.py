@@ -545,7 +545,7 @@ elif page == "Reports":
             st.write(
                 "Payment #", payment[0],
                 "Repair #", payment[1],
-                "Amount: ₱{:,.2}".format (payment[2]),
+                "Amount: ₱{:,.2f}".format (payment[2]),
                 "DATE:", payment[3]
             )
             
@@ -556,7 +556,7 @@ elif page == "Reports":
         repair_writer.writerow([
             "Repair ID", "Customer", "Contact", "Device", "Model",
             "Problem", "Services", "Parts", "Labor Cost", "Parts Cost",
-            "Status", "Repair Data"
+            "Status", "Repair Date"
         ])
         for repair in repair_report:
             repair_writer.writerow(repair)
