@@ -467,8 +467,8 @@ elif page == "Manage Repairs":
         st.write("Reported Problem:", selected[5])
         st.write("Services:", selected[6])
         st.write("Parts:", selected[7])
-        st.write("Total Cost: ₱{:,.2f})".format(total_cost))
-        st.write("Amount Paid: ₱{:,.2f})".format(paid))
+        st.write("Total Cost: ₱{:,.2f}".format(total_cost))
+        st.write("Amount Paid: ₱{:,.2f}".format(paid))
         st.write("Remaining Balance: ₱{:,.2f}".format(balance))
 
         st.subheader("Change Repair Status")
