@@ -425,8 +425,8 @@ elif page == "New Repair":
                 st.success("Repair record saved!") 
 
 
-elif page == "Manage Repair":
-    st.header ("Manage Repaire Records")
+elif page == "Manage Repairs":
+    st.header ("Manage Repairs Records")
 
     repairs = get_repairs()
 
