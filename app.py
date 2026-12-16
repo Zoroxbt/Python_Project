@@ -6,7 +6,7 @@ from datetime import date
 import streamlit as st
 
 st.set_page_config(
-    page_tiltle="Computer Repair Shop",
+    page_title="Computer Repair Shop",
     page_icon="🛠️",
     layout="wide"
 )
@@ -169,7 +169,7 @@ st.markdown("""
         }
     }
 </style>
-""",unsafe_allow_html=true)
+""", unsafe_allow_html=True)
 
 
 def connect_db():
@@ -395,7 +395,7 @@ elif page == "New Repair":
         st.subheader("Repair Information")
         problem = st.text_area("Reported Problem")
         services = st.text_area("Services to be Done")
-        parts = st.text_area("Parts Discriptions")
+        parts = st.text_area("Parts Descriptions")
 
         st.subheader("Costs and Payment")
         labor = st.number_input("Labor Cost", min_value=0.0, step=50.0)
