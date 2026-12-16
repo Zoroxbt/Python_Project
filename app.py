@@ -438,7 +438,7 @@ elif page == "Manage Repairs":
         for repair in repairs:
             if search == "" or search.lower() in repair[1].lower() or search in str(repair[0]):
                 st.write(
-                    "Reapir #", repair[0],
+                    "Repair #", repair[0],
                     "| Customer:", repair[1],
                     "| Device:", repair[3],
                     "| Status:", repair[10],
@@ -463,7 +463,7 @@ elif page == "Manage Repairs":
         st.write("Customer:", selected[1])
         st.write("Contact Number:", selected[2])
         st.write("Device:", selected[3])
-        st.write("Model", selected[4])
+        st.write("Model:", selected[4])
         st.write("Reported Problem:", selected[5])
         st.write("Services:", selected[6])
         st.write("Parts:", selected[7])
